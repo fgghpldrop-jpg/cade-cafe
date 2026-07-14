@@ -207,9 +207,9 @@ async function main() {
     });
   }
 
-  const menuXlsx =
-    process.env.MENU_XLSX ||
-    path.join(process.env.USERPROFILE || '', 'Downloads', 'Меню.xlsx');
+  const bundledMenu = path.join(__dirname, '../../../data/Меню.xlsx');
+  const downloadsMenu = path.join(process.env.USERPROFILE || '', 'Downloads', 'Меню.xlsx');
+  const menuXlsx = process.env.MENU_XLSX || (fs.existsSync(bundledMenu) ? bundledMenu : downloadsMenu);
   if (fs.existsSync(menuXlsx)) {
     console.log(`Importing full menu from ${menuXlsx}...`);
     const { spawnSync } = await import('child_process');

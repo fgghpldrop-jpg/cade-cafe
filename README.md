@@ -13,26 +13,29 @@
 
 Полная инструкция: **[KAFE-TODAY.md](KAFE-TODAY.md)**
 
+Меню кафе лежит в репозитории: **`data/Меню.xlsx`** (~106 позиций с КБЖУ).
+
 | Шаг | Батник |
 |-----|--------|
 | 1. Первый раз | **`0-Setup.bat`** |
 | 2. Запуск | **`START.bat`** → регистрация в Admin |
-| 3. Меню | **`3-ImportMenu.bat`** (файл `Меню.xlsx` в Загрузках) |
+| 3. Меню | **`3-ImportMenu.bat`** (берёт `data/Меню.xlsx`) |
 | 4. Касса | **`Cade POS.bat`** |
 
-Инфра на **D:\CadeStack** (Postgres, Redis, MinIO — без Docker).
+Инфра на **D:\CadeStack** (Postgres, Redis, MinIO — без Docker). Либо Docker из папки `docker/`.
 
 | Батник | Что открывает |
 |--------|----------------|
 | **`START.bat`** | Setup + Admin + POS |
 | **`0-Setup.bat`** | БД, миграции, права |
-| **`3-ImportMenu.bat`** | Импорт Excel-меню |
-| **`Cade Admin.bat`** | Админка (Electron) |
-| **`Cade POS.bat`** | Касса (Electron) |
+| **`3-ImportMenu.bat`** | Импорт Excel-меню из `data/` |
+| **`Cade Admin.bat`** | Админка |
+| **`Cade POS.bat`** | Касса |
 | `1-Infra.bat` / `2-API.bat` | Инфра / API вручную |
 | `STOP.bat` | Остановить всё |
 
-Демо (только для теста): `npm run db:seed` → `owner@demo.local` / `demo1234` / `demo-cafe`
+Демо (после `npm run db:seed`): `owner@demo.local` / `demo1234` / `demo-cafe`  
+После seed при наличии файла меню каталог заполняется автоматически.
 
 
 ## API

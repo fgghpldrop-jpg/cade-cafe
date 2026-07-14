@@ -16,7 +16,13 @@ const prisma = new PrismaClient();
 
 const MENU_PATH =
   process.env.MENU_XLSX ||
-  path.join(process.env.USERPROFILE || '', 'Downloads', 'Меню.xlsx');
+  path.join(__dirname, '../../../data/Меню.xlsx');
+
+const FALLBACK_MENU_PATH = path.join(
+  process.env.USERPROFILE || '',
+  'Downloads',
+  'Меню.xlsx',
+);
 
 /** Excel turned "3,5" into a date → recover as day.month (EU price). */
 function decodeExcelSerialPrice(v: number): number | null {
@@ -260,11 +266,19 @@ async function clearCatalog(organizationId: string) {
 }
 
 async function main() {
-  if (!fs.existsSync(MENU_PATH)) {
-    throw new Error(`Menu file not found: ${MENU_PATH}`);
+  const menuFile = fs.existsSync(MENU_PATH)
+    ? MENU_PATH
+    : fs.existsSync(FALLBACK_MENU_PATH)
+      ? FALLBACK_MENU_PATH
+      : null;
+  if (!menuFile) {
+    throw new Error(
+      `Menu file not found. Put Меню.xlsx in /data or Downloads, or set MENU_XLSX`,
+    );
   }
+  console.log(`Menu: ${menuFile}`);
 
-  const wb = XLSX.readFile(MENU_PATH);
+  const wb = XLSX.readFile(menuFile);
   const sheet = wb.Sheets[wb.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json(sheet, {
     header: 1,
