@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cade-ink: #0e1116;
+  --cade-mist: #e6eaef;
+  --cade-fog: #f4f6f8;
+  --cade-line: #d5d8e0;
+  --cade-mute: #5c6775;
+  --cade-accent: #0b6e4f;
+  --cade-accent-hot: #095c42;
+  --cade-ember: #c45c26;
+  --background: var(--cade-mist);
+  --foreground: var(--cade-ink);
+  --primary: var(--cade-accent);
+  --primary-foreground: #ffffff;
+  --card: #ffffff;
+  --border: var(--cade-line);
+  --muted: var(--cade-mute);
+  --radius: 14px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-cade-mist text-cade-ink font-sans antialiased;
+    background-image: theme('backgroundImage.cade-mesh'), theme('backgroundImage.cade-grain');
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(11, 110, 79, 0.18);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  input,
+  select,
+  textarea {
+    color: var(--cade-ink);
+  }
+}
+
+@layer components {
+  .cade-panel {
+    @apply rounded-[14px] border border-cade-line/80 bg-white/90 shadow-soft backdrop-blur-sm;
+  }
+
+  .cade-page-title {
+    @apply font-display text-3xl font-semibold tracking-tight text-cade-ink;
+  }
+
+  .cade-page-sub {
+    @apply mt-1 text-sm text-cade-mute;
+  }
+
+  .cade-table-wrap {
+    @apply overflow-hidden rounded-[14px] border border-cade-line/80 bg-white/90 shadow-soft;
+  }
+
+  .cade-table-wrap table {
+    @apply w-full text-sm;
+  }
+
+  .cade-table-wrap thead {
+    @apply bg-cade-fog/90 text-left text-xs uppercase tracking-[0.08em] text-cade-mute;
+  }
+
+  .cade-table-wrap th {
+    @apply px-4 py-3 font-semibold;
+  }
+
+  .cade-table-wrap td {
+    @apply border-t border-cade-line/60 px-4 py-3;
+  }
+
+  .cade-table-wrap tbody tr {
+    @apply transition-colors hover:bg-cade-fog/70;
+  }
+
+  .cade-chip {
+    @apply inline-flex items-center rounded-md bg-cade-fog px-2 py-0.5 font-mono text-xs text-cade-mute;
+  }
+
+  .cade-btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-cade-accent px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-cade-accent-hot disabled:opacity-50;
+  }
+
+  .cade-input {
+    @apply w-full rounded-xl border border-cade-line bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-cade-mute/60 focus:border-cade-accent focus:ring-2 focus:ring-cade-accent/20;
+  }
+}
+
+/* Soft upgrade for existing page cards / tables without rewriting every page */
+main .bg-white.border.rounded-xl,
+main .bg-white.rounded-xl.border,
+main .bg-white.border.rounded-lg {
+  border-color: color-mix(in srgb, var(--cade-line) 80%, transparent);
+  box-shadow: 0 1px 0 rgba(14, 17, 22, 0.04), 0 10px 30px -12px rgba(14, 17, 22, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+main h1.text-2xl {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+main table thead {
+  background: color-mix(in srgb, var(--cade-fog) 90%, white);
+}

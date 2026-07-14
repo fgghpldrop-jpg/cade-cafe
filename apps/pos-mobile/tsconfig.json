@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./*"],
+      "@cade/shared": ["../../packages/shared/src"]
+    }
+  },
+  "extends": "expo/tsconfig.base"
+}

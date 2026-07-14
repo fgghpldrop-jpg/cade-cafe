@@ -1,0 +1,33 @@
+{
+  "name": "@cade/admin-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "electronVersion": "33.2.1",
+    "appId": "by.cade.admin",
+    "productName": "Cade Admin",
+    "directories": {
+      "output": "../.."
+    },
+    "files": [
+      "electron/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": ["portable"],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Cade-Admin.exe"
+    }
+  }
+}

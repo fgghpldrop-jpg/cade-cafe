@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cade
+          POSTGRES_PASSWORD: cade_secret
+          POSTGRES_DB: cade
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://cade:cade_secret@localhost:5432/cade?schema=public
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-jwt-secret-for-testing-minimum-32-chars
+      JWT_REFRESH_SECRET: ci-refresh-secret-for-testing-min-32-chars
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm install
+
+      - run: npm run db:generate
+
+      - run: npm run db:migrate:deploy
+
+      - run: npm run build -w @cade/shared
+      - run: npm run build -w @cade/db
+      - run: npm run lint -w @cade/api
+      - run: npm run test -w @cade/api
+      - run: npm run build -w @cade/api
+      - run: npm run build -w @cade/admin

@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Cade POS",
+    "slug": "cade-pos",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "scheme": "cade-pos",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#2563eb"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "by.cade.pos"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2563eb"
+      },
+      "package": "by.cade.pos"
+    },
+    "plugins": ["expo-router", "expo-sqlite"]
+  }
+}

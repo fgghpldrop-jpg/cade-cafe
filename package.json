@@ -1,0 +1,32 @@
+{
+  "name": "cade",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:generate": "npm run generate -w @cade/db",
+    "db:migrate": "npm run migrate -w @cade/db",
+    "db:migrate:deploy": "npm run migrate:deploy -w @cade/db",
+    "db:push": "npm run push -w @cade/db",
+    "db:seed": "npm run seed -w @cade/db",
+    "db:bootstrap": "npm run bootstrap -w @cade/db",
+    "db:setup": "npm run db:generate && npm run db:migrate:deploy && npm run db:bootstrap",
+    "desktop:admin": "npm run start -w @cade/admin-desktop",
+    "desktop:pos": "npm run start -w @cade/pos-desktop",
+    "build:desktop": "npm run build -w @cade/api && npm run build -w @cade/admin && npm run build:ui -w @cade/pos-desktop && npm run build:exe -w @cade/admin-desktop && npm run build:exe -w @cade/pos-desktop"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
